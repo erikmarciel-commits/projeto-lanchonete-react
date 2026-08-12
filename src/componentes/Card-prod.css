@@ -1,0 +1,162 @@
+/* ========================= */
+/* CARD DE PRODUTO - SPIDER-MAN EDITION */
+/* ========================= */
+
+.produto-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 2px solid var(--border-color);
+  width: 280px;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.produto-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--spider-blue-glow);
+  box-shadow: 0 12px 30px rgba(0, 119, 255, 0.35), 0 0 15px rgba(230, 28, 36, 0.3);
+}
+
+.wrapper-imagem {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.produto-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.produto-card:hover .produto-imagem {
+  transform: scale(1.05);
+}
+
+.categoria-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(10, 14, 23, 0.85);
+  border: 1px solid var(--spider-blue-glow);
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.produto-card h3 {
+  margin: 15px 0 6px;
+  color: var(--text-main);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.preco {
+  color: var(--spider-red);
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(230, 28, 36, 0.5);
+}
+
+.descricao {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  min-height: 65px;
+  margin-bottom: 18px;
+}
+
+/* CONTADOR */
+.controle-quantidade {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.controle-quantidade button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--spider-blue), var(--spider-blue-glow));
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controle-quantidade button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(0, 119, 255, 0.5);
+}
+
+.controle-quantidade button:active {
+  transform: scale(0.95);
+}
+
+.controle-quantidade span {
+  width: 30px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* BOTÃO DE CARRINHO */
+.botao-carrinho {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--spider-red), var(--spider-red-hover));
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(230, 28, 36, 0.35);
+}
+
+.botao-carrinho:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(230, 28, 36, 0.55);
+}
+
+.botao-carrinho:active {
+  transform: scale(0.98);
+}
+
+.botao-carrinho.adicionado {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+  animation: pulseSuccess 0.4s ease;
+}
+
+@keyframes pulseSuccess {
+  0% { transform: scale(0.98); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}

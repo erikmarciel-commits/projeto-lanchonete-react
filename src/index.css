@@ -1,0 +1,92 @@
+/* ========================= */
+/* RESET GLOBAL - SPIDER-MAN EDITION */
+/* ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+:root {
+  --spider-red: #e61c24;
+  --spider-red-hover: #b80d13;
+  --spider-blue: #0042a5;
+  --spider-blue-glow: #0077ff;
+  --spider-dark: #0a0e17;
+  --card-bg: rgba(13, 19, 33, 0.85);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --border-color: rgba(230, 28, 36, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--spider-dark);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--spider-dark);
+  color: var(--text-main);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--spider-blue-glow);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Scrollbar Personalizada com Tema Aranha */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--spider-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--spider-red);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--spider-red-hover);
+}

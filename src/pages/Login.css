@@ -1,0 +1,192 @@
+﻿/* ========================= */
+/* LOGIN - SPIDER-MAN EDITION */
+/* ========================= */
+
+:root {
+  --spider-red: #ff0000;
+  --spider-red-hover: #b80d13;
+  --spider-blue: #0042a5;
+  --spider-blue-glow: #0077ff;
+  --spider-dark: #0a0e17;
+  --card-bg: rgba(13, 19, 33, 0.85);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --border-color: rgba(230, 28, 36, 0.4);
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--spider-dark);
+  /* Padrão de teia de aranha usando SVG vetorial */
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(230, 28, 36, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(0, 66, 165, 0.25) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-opacity='0.05' fill='%23ffffff'%3E%3Cpath d='M50 0 L50 100 M0 50 L100 50 M14.64 14.64 L85.36 85.36 M14.64 85.36 L85.36 14.64' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative;
+  overflow: hidden;
+}
+
+.login {
+  width: 100%;
+  max-width: 440px;
+  padding: 45px 35px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--spider-red);
+  border-radius: 24px;
+  box-shadow: 0 0 35px rgba(230, 28, 36, 0.35),
+              0 0 15px rgba(0, 66, 165, 0.25),
+              inset 0 0 15px rgba(230, 28, 36, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: spiderSense 0.6s ease-out;
+}
+
+@keyframes spiderSense {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(30px);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(230, 28, 36, 0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-logo h1 {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #ffffff; /* Texto visível garantido */
+  text-shadow: 0 0 12px rgba(230, 28, 36, 0.8), 0 0 25px rgba(230, 28, 36, 0.4);
+}
+.login-logo p {
+  margin-top: 8px;
+  color: var(--spider-blue-glow);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.login h2 {
+  text-align: left;
+  color: var(--text-main);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+  border-left: 4px solid var(--spider-red);
+  padding-left: 10px;
+}
+
+.login input {
+  width: 100%;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 14, 23, 0.7);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.login input::placeholder {
+  color: #64748b;
+}
+
+.login input:focus {
+  border-color: var(--spider-blue-glow);
+  background: rgba(10, 14, 23, 0.95);
+  box-shadow: 0 0 15px rgba(0, 119, 255, 0.4);
+}
+
+.login button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--spider-red), var(--spider-red-hover));
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(230, 28, 36, 0.4);
+}
+
+.login button:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(230, 28, 36, 0.6);
+  background: linear-gradient(135deg, #f82a32, var(--spider-red));
+}
+
+.login button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.login a {
+  text-align: center;
+  margin-top: 22px;
+  color: var(--spider-blue-glow);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login a:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.usuarios-teste {
+  margin-top: 30px;
+  padding: 14px;
+  background: rgba(0, 66, 165, 0.15);
+  border: 1px stroke var(--spider-blue-glow);
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.usuarios-teste p {
+  margin: 4px 0;
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+  
+  .login {
+    padding: 30px 20px;
+    border-radius: 18px;
+  }
+
+  .login-logo h1 {
+    font-size: 1.7rem;
+  }
+}

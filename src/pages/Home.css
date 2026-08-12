@@ -1,0 +1,207 @@
+/* ========================= */
+/* HOME / CARDÁPIO - SPIDER-MAN EDITION */
+/* ========================= */
+
+:root {
+  --spider-red: #e61c24;
+  --spider-red-hover: #b80d13;
+  --spider-blue: #0042a5;
+  --spider-blue-glow: #0077ff;
+  --spider-dark: #0a0e17;
+  --card-bg: rgba(13, 19, 33, 0.85);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --border-color: rgba(230, 28, 36, 0.4);
+}
+
+.conteudo-principal {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: calc(100vh - 100px);
+  padding: 30px 40px;
+  gap: 40px;
+  box-sizing: border-box;
+  background-color: var(--spider-dark);
+  /* Fundo escuro com teia sutil em tom azul/vermelho */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(230, 28, 36, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 66, 165, 0.18) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-opacity='0.03' fill='%23ffffff'%3E%3Cpath d='M50 0 L50 100 M0 50 L100 50 M14.64 14.64 L85.36 85.36 M14.64 85.36 L85.36 14.64' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.coluna-esquerda {
+  flex: 1;
+}
+
+.coluna-direita {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.produtos-container {
+  width: 100%;
+  animation: aparecer 0.5s ease;
+}
+
+.titulo-cardapio {
+  text-align: center;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 35px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--spider-red);
+  text-shadow: 0 0 12px rgba(230, 28, 36, 0.8);
+}
+
+.toolbar-cardapio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.campo-busca {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px 20px;
+  font-size: 1rem;
+  background: rgba(13, 19, 33, 0.9);
+  color: var(--text-main);
+  box-sizing: border-box;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.campo-busca::placeholder {
+  color: #64748b;
+}
+
+.campo-busca:focus {
+  outline: none;
+  border-color: var(--spider-blue-glow);
+  box-shadow: 0 0 15px rgba(0, 119, 255, 0.4);
+}
+
+.filtros-cardapio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.filtro {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(13, 19, 33, 0.7);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filtro:hover {
+  border-color: var(--spider-red);
+  color: var(--text-main);
+}
+
+.filtro.ativo {
+  background: linear-gradient(135deg, var(--spider-red), var(--spider-red-hover));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(230, 28, 36, 0.5);
+}
+
+.produtos-cards-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.sem-produtos {
+  width: 100%;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--card-bg);
+  border: 2px dashed var(--border-color);
+  border-radius: 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.funcionarios-container {
+  background: var(--card-bg);
+  border: 2px solid var(--spider-blue-glow);
+  color: var(--text-main);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 119, 255, 0.25);
+  animation: aparecer 0.5s ease;
+}
+
+.titulo-funcionarios {
+  color: var(--text-main);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--spider-blue-glow);
+  text-shadow: 0 0 10px rgba(0, 119, 255, 0.6);
+}
+
+.funcionarios-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .conteudo-principal {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .coluna-direita {
+    width: 100%;
+  }
+
+  .funcionarios-cards-wrapper {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo-cardapio {
+    font-size: 1.8rem;
+  }
+
+  .produtos-cards-wrapper {
+    gap: 20px;
+  }
+
+  .toolbar-cardapio {
+    gap: 12px;
+  }
+}
